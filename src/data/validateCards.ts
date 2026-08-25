@@ -26,7 +26,8 @@ type AssertNever<T extends never> = T;
 
 const TRIGGERS = [
   'onPlay', 'onEnter', 'equipped', 'static', 'onAttack', 'onDealDamage', 'onDamaged',
-  'onKill', 'onDeath', 'onDestroy', 'onLeave', 'startOfTurn', 'endOfTurn',
+  // 'onDeath' RETIRED 2026-08-25 (never had a resolution path) — author on 'onDestroy'.
+  'onKill', 'onDestroy', 'onLeave', 'startOfTurn', 'endOfTurn',
   'onOpponentAction', 'activated',
   // Reactive trap windows (trigger-stack arc, owner-ratified 2026-07-12).
   'oppCompanionEnters', 'oppCompanionMovesToFront', 'oppCompanionAttacksCompanion', 'oppCompanionAttacks', 'oppCompanionFlees',

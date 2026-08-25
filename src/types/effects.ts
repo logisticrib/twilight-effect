@@ -23,7 +23,11 @@ export type Trigger =
   | 'onDealDamage'  // after this character deals damage
   | 'onDamaged'     // this character is dealt damage
   | 'onKill'        // this character reduces another to 0 HP
-  | 'onDeath'       // this is reduced to 0 HP
+  // RETIRED 2026-08-25: 'onDeath' ("this is reduced to 0 HP") — declared but never
+  // given a resolution path; authors' cards on it silently never fired (Duskveil
+  // Wraith trap, Arc D). Author "dies" effects on 'onDestroy' — resolveRemovalTriggers
+  // fires it on every destroyEntity path regardless of cause; narrow to damage-deaths
+  // with the diedToDamage condition when wanted.
   | 'onDestroy'     // this is removed by a destroy effect
   | 'onLeave'       // this leaves the encounter (any removal — catch-all)
   | 'startOfTurn'

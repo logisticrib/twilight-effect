@@ -197,7 +197,7 @@ describe('Duskveil Wraith — "another" (excludeSelf)', () => {
       // The real reducers route the sink through armPrompts — mirror that.
       return { game: armNextItemTransfer(armPrompts(d.game, sink, [])) };
     });
-    // The onDeath trigger pushed its pick through the sink → arm it like the real flow.
+    // The onDestroy trigger pushed its pick through the sink → arm it like the real flow.
     // destroyEntity's sink threads through armPrompts in real reducers; here the pick
     // lands via the store path when a reducer runs — emulate by checking the armed pick.
     const dp = g().pendingDeadPick;
