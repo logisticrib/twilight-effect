@@ -63,7 +63,7 @@ describe('REPRISE — the decay site (start-of-turn last-counter removal)', () =
     seed({ b3: mkPc('pc-1'), f2: mkConstruct('lull', 'Lullaby of the Deep Meadow', 1, { subtype: 'Song', keywords: ['Reprise'] }) },
       {}, { b2: mkPc('pc-2'), f1: mkComp('vic', CATALOG[0].name) });
     const r = applyReadyRemovals(g(), 'p1', 'Your');
-    gs.setState(s => ({ game: r.game }));
+    gs.setState(() => ({ game: r.game }));
     expect(g().p1.hand.some(c => c.name === 'Lullaby of the Deep Meadow')).toBe(true);
     // Replay it — the enter-exhaust targets the opposing companion again.
     const lullaby = g().p1.hand.find(c => c.name === 'Lullaby of the Deep Meadow')!;
@@ -85,7 +85,7 @@ describe('REPRISE — the effect-removal sites (the unified family)', () => {
 
   it('Dismantle-to-zero (the resolveTrigger site) returns it to hand — the owner-corrected ruling pinned', () => {
     seed({ b3: mkPc('pc-1'), f2: chant('chant', 1) });
-    gs.setState(s => ({ pendingTrigger: { kind: 'dismantle' as const, n: 1, sourceName: 'Wrecking Crew', eligibleIds: ['chant'] } }));
+    gs.setState(() => ({ pendingTrigger: { kind: 'dismantle' as const, n: 1, sourceName: 'Wrecking Crew', eligibleIds: ['chant'] } }));
     gs.getState().resolveTrigger('chant');
     expect(g().p1.hand.some(c => c.name === 'Chant of Returning')).toBe(true);
     expect(g().p1.dead.length).toBe(0);
@@ -158,6 +158,9 @@ describe('Vielle — attack twice while in Crescendo', () => {
     const toastsBefore = gs.getState().toasts.length;
     attack();
     expect(g().p2.board.f1?.hp, 'a third is refused').toBe(10);
+    const toasts = gs.getState().toasts;
+    expect(toasts.length, 'the refusal is LOUD, not silent').toBe(toastsBefore + 1);
+    expect(toasts[toasts.length - 1].msg).toMatch(/Already used a Major Action/);
   });
 
   it('the song dies between attacks → the second is REFUSED (the standing allowance is read live)', () => {

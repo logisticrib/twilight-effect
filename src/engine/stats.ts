@@ -151,7 +151,7 @@ export function isPhysicalConstruct(ent: BoardEntity): boolean {
  */
 const VOCAL_SUBTYPES = new Set(['Chant', 'Song', 'Rite', 'Blessing', 'Utterance', 'Dirge']);
 export function isVocalConstruct(ent: BoardEntity): boolean {
-  return ent.kind === 'construct' && VOCAL_SUBTYPES.has(ent.subtype);
+  return ent.kind === 'construct' && ent.subtype !== undefined && VOCAL_SUBTYPES.has(ent.subtype);
 }
 
 /**

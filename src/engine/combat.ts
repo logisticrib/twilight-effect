@@ -413,6 +413,7 @@ export function eventMatches(cond: Condition | undefined, ev: DamageEvent, attac
     case 'willpowerAtLeast':
     case 'untamed':
     case 'controlsKeyword':
+    case 'crescendo':
       throw new Error(`eventMatches: "${cond.kind}" is a BOARD-STATE condition, which this gate cannot answer — it receives only the damage event. To combine a board-state gate with a combat-event trigger, thread GameState in and delegate to conditionMet.`);
     case 'diedToDamage':
       throw new Error('eventMatches: "diedToDamage" is answered in resolveRemovalTriggers, not here.');

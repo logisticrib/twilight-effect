@@ -116,7 +116,6 @@ describe('level caps', () => {
 
 describe('The Great Unrest — up to three, evaluated fresh each round', () => {
   it('three rounds of pick→slot→enter; the loop is optional (declining stops it)', () => {
-    const dead3 = [byLevel(1), byLevel(2), filler.find(c => c.level <= 2 && c.name !== byLevel(1).name && c.name !== byLevel(2).name) ?? byLevel(1)];
     // Use three DISTINCT low-level shipped companions.
     const lows = CATALOG.filter(c => c.type === 'Companion' && !c.dev && c.level <= 2).slice(0, 3);
     seed({ b3: mkPc('pc-1') }, { dead: lows });
