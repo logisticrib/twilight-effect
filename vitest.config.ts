@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/__tests__/**/*.test.{ts,tsx}'],
+    // Node >= 25 shadows jsdom's localStorage — see the file for the full mechanism.
+    setupFiles: ['src/__tests__/jsdomStorage.setup.ts'],
   },
 });
